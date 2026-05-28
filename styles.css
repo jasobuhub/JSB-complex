@@ -1,0 +1,68 @@
+body{
+    background-color:#F6FFFE;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+}
+h1{
+    color: #0c0d0b;
+    font-size: 1.9rem;
+}
+h2{
+    color: #3D4039;
+    font-size: 1.5rem;
+}
+header{
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #56A3A6;
+}
+nav a{
+    padding: 3rem 2rem;
+    color: #6A97CE;
+}
+main{
+    padding: 3rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.conocimientos-titulos{
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    color: #6A97CE;
+}
+.canth{
+    font-family:Arial, Helvetica, sans-serif;
+    color: #6A97CE;
+}
+footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+.textos-footer{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.img-footer img{
+    width: 200px;
+}
+#contador-horas{
+    font-size: 1.5;
+    font-weight: bold;
+    color:#6A97CE ;
+}
+#registrar-horas{
+    display: block;
+    padding: 1.5rem 1.5rem;
+    border: none;
+    background-color: #0c0d0b;
+    color:#6A97CE;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    
+    
+}
