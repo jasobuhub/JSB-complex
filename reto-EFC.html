@@ -4,147 +4,167 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caso de Estudio: Optimización IA | JASOBU</title>
+    
+    <!-- 1. EL MOTOR DE DISEÑO (Tailwind CSS) -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 2. IMPORTACIÓN DE LA FUENTE (Letra Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- 3. TU PROPIO CSS PERSONALIZADO -->
     <style>
-        /* Pequeño toque de diseño para los bloques de código */
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Diseñamos barras de scroll personalizadas usando tus nuevos colores */
         pre {
             scrollbar-width: thin;
-            scrollbar-color: #4B5563 #1F2937;
+            scrollbar-color: #598392 #124559;
         }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-200 font-sans antialiased leading-relaxed">
 
-    <!-- SEMÁNTICA WEB: <nav> indica que esta es la barra de navegación del sitio. 
-         Ayuda a Google (SEO) a entender cómo moverse por tu página. -->
-    <nav class="p-6 border-b border-gray-800">
-        <!-- DISEÑO: Usamos un <div> aquí porque solo necesitamos agrupar el logo y el enlace para 
-             separarlos a los lados usando Flexbox (justify-between). El div es una caja sin significado, solo visual. -->
+<!-- 
+  [PALETA DE COLORES APLICADA]
+  Fondo General: bg-[#01161E] (El más oscuro de tu paleta)
+  Texto por defecto: text-[#AEC3B0] (Tono medio claro para que sea suave a la vista)
+-->
+<body class="bg-[#01161E] text-[#AEC3B0] antialiased leading-relaxed">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <!-- Usamos un borde inferior sutil con el color #124559 -->
+    <nav class="p-6 border-b border-[#124559]/40">
         <div class="max-w-5xl mx-auto flex justify-between items-center">
-            <div class="text-xl font-bold tracking-widest text-emerald-400">JASOBU <span class="text-gray-500 text-sm font-normal">| Estrategia & Diseño Operativo</span></div>
-            <a href="index.html" class="text-sm hover:text-emerald-400 transition">← Volver al Portafolio</a>
+            <!-- Logo usando el tono más claro (#EFF6E0) para máximo destaque -->
+            <div class="text-xl font-bold tracking-widest text-[#3A5A40]">
+                JASOBU <span class="text-[#598392] text-sm font-normal">| Estrategia & Diseño Operativo</span>
+            </div>
+            
+            <!-- Enlace que cambia de color al pasar el cursor (hover) -->
+            <a href="index.html" class="text-sm hover:text-[#EFF6E0] transition text-[#598392]">← Volver al Portafolio</a>
         </div>
     </nav>
 
-    <!-- SEMÁNTICA WEB: <header> agrupa la introducción. Es el titular principal (H1) de la página. 
-         REDACCIÓN ESTRATÉGICA (Hero Section): Aquí debe ir la propuesta de valor clara y directa. 
-         ¿Qué problema resolviste y cómo? -->
+    <!-- CABECERA (Hero Section) -->
     <header class="py-16 px-6 text-center max-w-4xl mx-auto">
-        <div class="inline-block bg-emerald-900/50 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full mb-4 border border-emerald-700/50">RETO PLATZI: ADOPCIÓN DE AI</div>
-        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">Optimización del flujo de compras en gastronomía usando <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">cadenas de Prompts</span></h1>
-        <!-- REDACCIÓN: El subtítulo "aterriza" la idea compleja del H1 a un caso humano y real. -->
-        <p class="text-lg text-gray-400">Transformando notas caóticas de cocina en listas de compras estratégicas para proteger el flujo de efectivo diario.</p>
+        <!-- Etiqueta superior con fondo azul petróleo suave (#124559 con opacidad) y texto claro -->
+        <div class="inline-block bg-[#124559]/30 text-[#EFF6E0] text-xs font-bold px-3 py-1 rounded-full mb-4 border border-[#598392]/30">
+            RETO PLATZI: ADOPCIÓN DE AI
+        </div>
+        
+        <!-- Título Principal (H1) -->
+        <!-- Aplicamos un degradado hermoso que va desde tu verde salvia (#AEC3B0) hasta tu crema claro (#EFF6E0) -->
+        <h1 class="text-4xl md:text-5xl font-extrabold text-[#EFF6E0] mb-6 leading-tight">
+            Optimización del flujo de compras en gastronomía usando 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3A5A40] to-[#EFF6E0]">cadenas de Prompts</span>
+        </h1>
+        
+        <p class="text-lg text-[#598392]">Transformando notas caóticas de cocina en listas de compras estratégicas para proteger el flujo de efectivo diario.</p>
     </header>
 
-    <!-- SEMÁNTICA WEB: <main> engloba el contenido central y único de esta página. 
-         Solo debe haber un <main> por página. -->
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="max-w-4xl mx-auto px-6 pb-20 space-y-16">
 
-        <!-- SEMÁNTICA WEB: <section> se usa para dividir un tema con sentido propio. 
-             Si le puedes poner un título (H2), entonces debería ser un <section>, no un <div>. -->
-        <section class="bg-gray-800/50 border border-gray-700 p-8 rounded-2xl">
-            <!-- REDACCIÓN ESTRATÉGICA (El Problema): Antes de dar la solución, debes hacer 
-                 que el lector "sienta" el dolor. En diseño operativo, primero muestras el caos. -->
-            <h2 class="text-2xl font-bold text-white mb-4 flex items-center"><span class="bg-gray-700 p-2 rounded mr-3">⚠️</span> El Desafío Operativo</h2>
-            <p class="mb-4 text-gray-300">En el restaurante "El Fogón Cozumel", el reporte de cierre de cocina se realizaba mediante notas en papel y mensajes de texto desordenados. Esto generaba un cuello de botella para la administración:</p>
-            <ul class="list-disc list-inside space-y-2 text-gray-400">
+        <!-- SECCIÓN: EL DESAFÍO -->
+        <!-- Usamos fondo azul petróleo (#124559) con baja opacidad y bordes con #598392 -->
+        <section class="bg-[#124559]/10 border border-[#598392]/20 p-8 rounded-2xl">
+            <h2 class="text-2xl font-bold text-[#EFF6E0] mb-4 flex items-center">
+                <span class="bg-[#124559]/50 p-2 rounded mr-3">⚠️</span> El Desafío Operativo
+            </h2>
+            <p class="mb-4 text-[#EFF6E0]/90">En el restaurante "El Fogón Cozumel", el reporte de cierre de cocina se realizaba mediante notas en papel y mensajes de texto desordenados. Esto generaba un cuello de botella para la administración:</p>
+            <ul class="list-disc list-inside space-y-2 text-[#AEC3B0]">
                 <li>Datos mezclados: insumos de limpieza combinados con la proteína principal (arrachera).</li>
                 <li>Reprocesos manuales: horas perdidas cada mañana descifrando qué comprar.</li>
                 <li>Riesgo financiero: compras innecesarias o desabasto por falta de cruce de datos operativos.</li>
             </ul>
         </section>
 
-        <!-- El Sistema (Los Prompts) -->
+        <!-- SECCIÓN: LA ARQUITECTURA DE PROMPTS -->
         <section>
-            <!-- REDACCIÓN ESTRATÉGICA (La Solución): Aquí muestras tu autoridad. Presentas tu sistema. -->
-            <h2 class="text-2xl font-bold text-white mb-8 border-b border-gray-800 pb-4">La Solución: Arquitectura de 3 Prompts</h2>
-            <p class="mb-8 text-gray-400">Se diseñó un sistema secuencial en IA donde cada prompt alimenta al siguiente, actuando como un embudo que filtra, audita y formatea la información cruda.</p>
+            <h2 class="text-2xl font-bold text-[#EFF6E0] mb-8 border-b border-[#124559]/40 pb-4">La Solución: Arquitectura de 3 Prompts</h2>
+            <p class="mb-8 text-[#AEC3B0]">Se diseñó un sistema secuencial en IA donde cada prompt alimenta al siguiente, actuando como un embudo que filtra, audita y formatea la información cruda.</p>
 
-            <!-- DISEÑO: Usamos un <div> aquí porque la etiqueta <section> agrupa todo el tema, 
-                 y este <div> solo sirve para darle un margen interior (space-y-8) a las tarjetas de los prompts. -->
             <div class="space-y-8">
-                <!-- Prompt 1 -->
-                <div class="bg-[#1e1e1e] rounded-xl overflow-hidden border border-gray-700 shadow-lg">
-                    <div class="bg-gray-800 px-4 py-2 border-b border-gray-700 flex justify-between items-center">
-                        <span class="text-sm font-semibold text-emerald-400">1. El Filtro Clasificador</span>
-                        <span class="text-xs text-gray-500">Extrae y limpia</span>
+                <!-- Prompt 1 (Enfocado en el tono verde salvia AEC3B0) -->
+                <div class="bg-[#01161E] rounded-xl overflow-hidden border border-[#124559] shadow-lg">
+                    <div class="bg-[#124559]/30 px-4 py-2 border-b border-[#124559] flex justify-between items-center">
+                        <span class="text-sm font-semibold text-[#AEC3B0]">1. El Filtro Clasificador</span>
+                        <span class="text-xs text-[#598392]">Extrae y limpia</span>
                     </div>
-                    <pre class="p-6 overflow-x-auto text-sm text-gray-300 font-mono leading-relaxed">
-<span class="text-blue-400">Rol:</span> Actúa como Gerente de Almacén de El Fogón Cozumel. Tu prioridad es garantizar el stock de arrachera.
-<span class="text-blue-400">Tarea:</span> Limpiar y decodificar el texto crudo del cierre de cocina en una estructura de datos clara.
-<span class="text-blue-400">Reglas:</span>
+                    <pre class="p-6 overflow-x-auto text-sm text-[#EFF6E0]/80 font-mono leading-relaxed">
+<span class="text-[#598392]">Rol:</span> Actúa como Gerente de Almacén de El Fogón Cozumel. Tu prioridad es garantizar el stock de arrachera.
+<span class="text-[#598392]">Tarea:</span> Limpiar y decodificar el texto crudo del cierre de cocina en una estructura de datos clara.
+<span class="text-[#598392]">Reglas:</span>
 1. Alerta: Todo artículo con "0" o "falta" va a una lista roja.
 2. Clasifica en: Verduras, Abarrotes, Limpieza, Carnes y Mermas.
 3. Formato: Devuelve todo en Markdown (tablas para faltantes, viñetas para mermas). Cero saludos.
-<span class="text-blue-400">Input:</span> [Pegar mensaje de WhatsApp]</pre>
+<span class="text-[#598392]">Input:</span> [Pegar mensaje de WhatsApp]</pre>
                 </div>
 
-                <!-- Prompt 2 -->
-                <div class="bg-[#1e1e1e] rounded-xl overflow-hidden border border-gray-700 shadow-lg">
-                    <div class="bg-gray-800 px-4 py-2 border-b border-gray-700 flex justify-between items-center">
-                        <span class="text-sm font-semibold text-cyan-400">2. El Auditor Operativo</span>
-                        <span class="text-xs text-gray-500">Cruza datos y diagnostica</span>
+                <!-- Prompt 2 (Enfocado en el tono intermedio 598392) -->
+                <div class="bg-[#01161E] rounded-xl overflow-hidden border border-[#124559] shadow-lg">
+                    <div class="bg-[#124559]/30 px-4 py-2 border-b border-[#124559] flex justify-between items-center">
+                        <span class="text-sm font-semibold text-[#598392]">2. El Auditor Operativo</span>
+                        <span class="text-xs text-[#598392]">Cruza datos y diagnostica</span>
                     </div>
-                    <pre class="p-6 overflow-x-auto text-sm text-gray-300 font-mono leading-relaxed">
-<span class="text-blue-400">Rol:</span> Eres un Auditor Operativo de Restaurantes.
-<span class="text-blue-400">Tarea:</span> Analizar los datos estructurados del Prompt 1 y generar un Diagnóstico de Riesgo.
-<span class="text-blue-400">Reglas:</span>
+                    <pre class="p-6 overflow-x-auto text-sm text-[#EFF6E0]/80 font-mono leading-relaxed">
+<span class="text-[#598392]">Rol:</span> Eres un Auditor Operativo de Restaurantes.
+<span class="text-[#598392]">Tarea:</span> Analizar los datos estructurados del Prompt 1 y generar un Diagnóstico de Riesgo.
+<span class="text-[#598392]">Reglas:</span>
 1. Cruce: Si se produjo "Frijol" pero falta "Cebolla", alerta sobre posible desabasto.
 2. Regla Arrachera: Si la arrachera no está en inventario final, levanta bandera roja (🚩).
 3. Mermas: Sugiere acciones correctivas rápidas si hay mermas inusuales.
-<span class="text-blue-400">Formato:</span> Resumen de 3 viñetas "Alertas del Turno".
-<span class="text-blue-400">Input:</span> [Salida del Prompt 1]</pre>
+<span class="text-[#598392]">Formato:</span> Resumen de 3 viñetas "Alertas del Turno".
+<span class="text-[#598392]">Input:</span> [Salida del Prompt 1]</pre>
                 </div>
 
-                <!-- Prompt 3 -->
-                <div class="bg-[#1e1e1e] rounded-xl overflow-hidden border border-gray-700 shadow-lg">
-                    <div class="bg-gray-800 px-4 py-2 border-b border-gray-700 flex justify-between items-center">
-                        <span class="text-sm font-semibold text-purple-400">3. El Asistente de Compras</span>
-                        <span class="text-xs text-gray-500">Ruta optimizada</span>
+                <!-- Prompt 3 (Enfocado en el tono claro EFF6E0) -->
+                <div class="bg-[#01161E] rounded-xl overflow-hidden border border-[#124559] shadow-lg">
+                    <div class="bg-[#124559]/30 px-4 py-2 border-b border-[#124559] flex justify-between items-center">
+                        <span class="text-sm font-semibold text-[#EFF6E0]">3. El Asistente de Compras</span>
+                        <span class="text-xs text-[#598392]">Ruta optimizada</span>
                     </div>
-                    <!-- SEMÁNTICA WEB: <pre> significa "Preformatted text". Se usa para mostrar código 
-                         o texto donde los saltos de línea y espacios deben respetarse exactamente. -->
-                    <pre class="p-6 overflow-x-auto text-sm text-gray-300 font-mono leading-relaxed">
-<span class="text-blue-400">Rol:</span> Asistente de Compras Estratégicas. Optimiza presupuesto y tiempo físico.
-<span class="text-blue-400">Tarea:</span> Generar la "Lista de Compras Inteligente" final.
-<span class="text-blue-400">Reglas:</span>
+                    <pre class="p-6 overflow-x-auto text-sm text-[#EFF6E0]/80 font-mono leading-relaxed">
+<span class="text-[#598392]">Rol:</span> Asistente de Compras Estratégicas. Optimiza presupuesto y tiempo físico.
+<span class="text-[#598392]">Tarea:</span> Generar la "Lista de Compras Inteligente" final.
+<span class="text-[#598392]">Reglas:</span>
 1. Agrupa los elementos por pasillo del supermercado (ej: Verduras, Carnicería, Abarrotes).
 2. Semáforo: Clasifica en 🔴 URGENTE (operación crítica) o 🟡 SECUNDARIO.
 3. Justifica brevemente el gasto urgente para saber por qué lo compro.
-<span class="text-blue-400">Formato:</span> Checkboxes en Markdown listos para leer en celular.
-<span class="text-blue-400">Input:</span> [Salida de Prompts 1 y 2]</pre>
+<span class="text-[#598392]">Formato:</span> Checkboxes en Markdown listos para leer en celular.
+<span class="text-[#598392]">Input:</span> [Salida de Prompts 1 y 2]</pre>
                 </div>
             </div>
         </section>
 
-        <!-- SEMÁNTICA WEB: Otra sección independiente. -->
-        <section class="bg-gradient-to-br from-emerald-900/20 to-gray-800 border border-emerald-800/50 p-8 rounded-2xl">
-            <!-- REDACCIÓN ESTRATÉGICA (El Impacto): A los negocios y reclutadores no les importa 
-                 "qué tan bonito" es el sistema, les importa el resultado. Usa números y beneficios claros. -->
-            <h2 class="text-2xl font-bold text-white mb-4">Impacto Logrado</h2>
+        <!-- SECCIÓN: IMPACTO -->
+        <!-- Degradado de fondo que combina el azul petróleo (#124559) con transparencia hacia el fondo oscuro -->
+        <section class="bg-gradient-to-br from-[#124559]/20 to-transparent border border-[#598392]/20 p-8 rounded-2xl">
+            <h2 class="text-2xl font-bold text-[#EFF6E0] mb-4">Impacto Logrado</h2>
             
-            <!-- DISEÑO: Este <div> es el mejor ejemplo de para qué sirven hoy en día. 
-                 Es un contenedor "mudo" que le dice al navegador: "Haz una cuadrícula (grid) de 3 columnas". -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-8">
                 <div>
-                    <div class="text-3xl font-black text-emerald-400 mb-2">+2 Hrs</div>
-                    <div class="text-sm text-gray-400">Ahorradas a la semana en gestión administrativa.</div>
+                    <div class="text-3xl font-black text-[#EFF6E0] mb-2">+2 Hrs</div>
+                    <div class="text-sm text-[#AEC3B0]">Ahorradas a la semana en gestión administrativa.</div>
                 </div>
                 <div>
-                    <div class="text-3xl font-black text-cyan-400 mb-2">100%</div>
-                    <div class="text-sm text-gray-400">Visibilidad de quiebres de inventario críticos.</div>
+                    <div class="text-3xl font-black text-[#AEC3B0] mb-2">100%</div>
+                    <div class="text-sm text-[#598392]">Visibilidad de quiebres de inventario críticos.</div>
                 </div>
                 <div>
-                    <div class="text-3xl font-black text-purple-400 mb-2">Optimizado</div>
-                    <div class="text-sm text-gray-400">Flujo de efectivo enfocado en prioridades.</div>
+                    <div class="text-3xl font-black text-[#598392] mb-2">Optimizado</div>
+                    <div class="text-sm text-[#AEC3B0]">Flujo de efectivo enfocado en prioridades.</div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- SEMÁNTICA WEB: <footer> indica el pie de página. -->
-    <footer class="text-center py-8 text-gray-600 text-sm border-t border-gray-800">
+    <!-- PIE DE PÁGINA -->
+    <footer class="text-center py-8 text-[#598392] text-sm border-t border-[#124559]/30">
         &copy; 2026 JASOBU - Proyecto para Reto Platzi AI Academy
     </footer>
 
